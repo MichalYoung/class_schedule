@@ -1,0 +1,428 @@
+
+.PS
+
+# Dimensions
+inch = 1.0
+cm = inch / 2.54
+pt = inch / 72
+page_height = 11 * inch
+page_width = 8.5 * inch
+bottom_gutter = 0.75 * inch
+top_gutter = 1 * cm
+left_gutter = 1 * inch
+text_top = page_height - top_gutter
+
+# Time as spatial dimension
+n_hours = 18 - 8
+hour = (page_width - left_gutter) / n_hours
+minute = hour / 60
+
+# Time placement
+define to_minutes { ($1 % 100 + 60* int($1/100)) }
+begin_time = to_minutes(800)
+define timex {left_gutter + (to_minutes($1) - begin_time) * minute}
+
+
+# Label times along the bottom
+
+"8a" with .sw at timex(0800), 1 * cm
+"9a" with .sw at timex(0900), 1 * cm
+"10a" with .sw at timex(1000), 1 * cm
+"11a" with .sw at timex(1100), 1 * cm
+"12" with .sw at timex(1200), 1 * cm
+"1p" with .sw at timex(1300), 1 * cm
+"2p" with .sw at timex(1400), 1 * cm
+"3p" with .sw at timex(1500), 1 * cm
+"4p" with .sw at timex(1600), 1 * cm
+"5p" with .sw at timex(1700), 1 * cm
+
+# Time grid
+define hour_mark { line from timex($1), bottom_gutter to timex($1),text_top }
+hour_mark(0800)
+hour_mark(0900)
+hour_mark(1000)
+hour_mark(1100)
+hour_mark(1200)
+hour_mark(1300)
+hour_mark(1400)
+hour_mark(1500)
+hour_mark(1600)
+hour_mark(1700)
+
+n_days = 5
+day_ht = (page_height - bottom_gutter) / n_days
+subcol_height = day_ht / 4
+
+line from left_gutter,bottom_gutter to page_width,bottom_gutter
+line from left_gutter, bottom_gutter + 1 * day_ht to page_width, bottom_gutter + 1 * day_ht
+line from left_gutter, bottom_gutter + 2 * day_ht to page_width, bottom_gutter + 2 * day_ht
+line from left_gutter, bottom_gutter + 3 * day_ht to page_width, bottom_gutter + 3 * day_ht
+line from left_gutter, bottom_gutter + 4 * day_ht to page_width, bottom_gutter + 4 * day_ht
+
+# Label days along the left
+"Fri" rjust with .se at left_gutter - 1 * cm, bottom_gutter + 0 * day_ht
+"Thu" rjust with .se at left_gutter - 1 * cm, bottom_gutter + 1 * day_ht
+"Wed" rjust with .se at left_gutter - 1 * cm, bottom_gutter + 2 * day_ht
+"Tue" rjust with .se at left_gutter - 1 * cm, bottom_gutter + 3 * day_ht
+"Mon" rjust with .se at left_gutter - 1 * cm, bottom_gutter + 4 * day_ht
+
+
+    llx = timex(0900)
+    urx = timex(0950)
+    lly = bottom_gutter + 0 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "314"
+    
+
+    llx = timex(1200)
+    urx = timex(1320)
+    lly = bottom_gutter + 0 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "607"
+    
+
+    llx = timex(1300)
+    urx = timex(1350)
+    lly = bottom_gutter + 0 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "413/513"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 0 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "632"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 0 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "333"
+    
+
+    llx = timex(1400)
+    urx = timex(1450)
+    lly = bottom_gutter + 0 * day_ht + 2 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "110"
+    
+
+    llx = timex(1530)
+    urx = timex(1650)
+    lly = bottom_gutter + 0 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "407/507"
+    
+
+    llx = timex(0830)
+    urx = timex(0950)
+    lly = bottom_gutter + 1 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "410/510"
+    
+
+    llx = timex(0830)
+    urx = timex(0950)
+    lly = bottom_gutter + 1 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "330"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 1 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "211"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 1 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "122"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 1 * day_ht + 2 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "210"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 1 * day_ht + 3 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "422/522"
+    
+
+    llx = timex(1200)
+    urx = timex(1320)
+    lly = bottom_gutter + 1 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "607"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 1 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "111"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 1 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "313"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 1 * day_ht + 2 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "631"
+    
+
+    llx = timex(1600)
+    urx = timex(1720)
+    lly = bottom_gutter + 1 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "461/561"
+    
+
+    llx = timex(1600)
+    urx = timex(1720)
+    lly = bottom_gutter + 1 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "315"
+    
+
+    llx = timex(0900)
+    urx = timex(0950)
+    lly = bottom_gutter + 2 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "314"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 2 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "423/523"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 2 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "322"
+    
+
+    llx = timex(1200)
+    urx = timex(1320)
+    lly = bottom_gutter + 2 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "607"
+    
+
+    llx = timex(1200)
+    urx = timex(1320)
+    lly = bottom_gutter + 2 * day_ht + 2 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "433/533"
+    
+
+    llx = timex(1300)
+    urx = timex(1350)
+    lly = bottom_gutter + 2 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "413/513"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 2 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "333"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 2 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "632"
+    
+
+    llx = timex(1400)
+    urx = timex(1450)
+    lly = bottom_gutter + 2 * day_ht + 2 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "110"
+    
+
+    llx = timex(1600)
+    urx = timex(1720)
+    lly = bottom_gutter + 2 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "372M"
+    
+
+    llx = timex(1600)
+    urx = timex(1720)
+    lly = bottom_gutter + 2 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "472/572"
+    
+
+    llx = timex(0830)
+    urx = timex(0950)
+    lly = bottom_gutter + 3 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "330"
+    
+
+    llx = timex(0830)
+    urx = timex(0950)
+    lly = bottom_gutter + 3 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "410/510"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 3 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "422/522"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 3 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "210"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 3 * day_ht + 2 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "122"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 3 * day_ht + 3 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "211"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 3 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "111"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 3 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "313"
+    
+
+    llx = timex(1400)
+    urx = timex(1520)
+    lly = bottom_gutter + 3 * day_ht + 2 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "631"
+    
+
+    llx = timex(1530)
+    urx = timex(1650)
+    lly = bottom_gutter + 3 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "407/507"
+    
+
+    llx = timex(1600)
+    urx = timex(1720)
+    lly = bottom_gutter + 3 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "315"
+    
+
+    llx = timex(1600)
+    urx = timex(1720)
+    lly = bottom_gutter + 3 * day_ht + 2 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "461/561"
+    
+
+    llx = timex(0900)
+    urx = timex(0950)
+    lly = bottom_gutter + 4 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "314"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 4 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "423/523"
+    
+
+    llx = timex(1000)
+    urx = timex(1120)
+    lly = bottom_gutter + 4 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "322"
+    
+
+    llx = timex(1200)
+    urx = timex(1320)
+    lly = bottom_gutter + 4 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "433/533"
+    
+
+    llx = timex(1300)
+    urx = timex(1350)
+    lly = bottom_gutter + 4 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "413/513"
+    
+
+    llx = timex(1400)
+    urx = timex(1450)
+    lly = bottom_gutter + 4 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "110"
+    
+
+    llx = timex(1430)
+    urx = timex(1550)
+    lly = bottom_gutter + 4 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "607"
+    
+
+    llx = timex(1600)
+    urx = timex(1720)
+    lly = bottom_gutter + 4 * day_ht + 0 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "372M"
+    
+
+    llx = timex(1600)
+    urx = timex(1720)
+    lly = bottom_gutter + 4 * day_ht + 1 * subcol_height
+    ury = lly + subcol_height
+    box fill 1 height subcol_height width (urx - llx) with .sw at (llx, lly) "CIS" "472/572"
+    
+
+.PE
+
