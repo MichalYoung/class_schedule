@@ -155,10 +155,10 @@ def fill_conflicts( meetings ):
     
 def cli() -> object:
     """Returns an environment with binding for input file"""
-    parser = argparse.ArgumentParser(description="Scrape schedule information from course catalog page")
+    parser = argparse.ArgumentParser(description="Assign sub-columns for overlapping classes")
     parser.add_argument("input", type=argparse.FileType("r"),
                         nargs="?", default=sys.stdin,
-                        help="Input file, an html page dumped from UO class schedule; default stdin")
+                        help="Input file, in format produced by scrape.py")
     parser.add_argument("output", type=argparse.FileType("w"),
                         nargs="?", default=sys.stdout,
                         help="Output file; defaults to stdout")

@@ -1,4 +1,10 @@
-# scrapecat: from class schedule html to schedule chart
+# Showing class schedule in a diagram
+
+## tl;dr
+
+File run.sh is a script with each step from scraping html
+of the class schedule through generating PDF and SVG
+with the 'pic' diagram language processor. 
 
 ## Goal
 Input should be class schedule for one term,

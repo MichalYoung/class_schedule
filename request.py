@@ -1,3 +1,9 @@
+"""This was an experiment in retrieving a page from the class schedule automatically
+through the "requests" library, which is roughly like "curl" for Python.  It failed.
+The web API for Duckweb is apparently constructed of wet cardboard. It *really does* require
+all those selectors with value "dummy" or empty, and even requires some to be repeated.
+"""
+
 import requests
 
 url = "https://duckweb.uoregon.edu/pls/prod/hwskdhnt.P_ListCrse"

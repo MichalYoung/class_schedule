@@ -30,8 +30,7 @@ def cli() -> object:
     args = parser.parse_args()
     return args
 
-prologue = """
-.PS
+prologue = """.PS
 
 # Dimensions
 inch = 1.0
